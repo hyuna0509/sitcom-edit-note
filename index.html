@@ -38,6 +38,7 @@
   .btn.primary{background:var(--acc);color:var(--on-acc)}
   .btn.ghost{border:1px solid rgba(32,36,42,.28);color:var(--acc)}
   .btn:hover{opacity:.85}
+  .btn.soon{cursor:default;opacity:1;letter-spacing:.02em}
   .price{font-family:Pretendard,sans-serif;font-size:15px;color:var(--mute)} .price b{color:var(--ink);font-weight:600}
 
   .stack p+p{margin-top:28px}
@@ -109,7 +110,7 @@
       <hr>
       <p class="mute">웃긴 사람이 되는 법을 알려주는 책이 아닙니다. 사소한 일에 꽤 진지한 사람이, 이미 겪은 하루를 시트콤처럼 다시 편집해본 기록입니다.</p>
       <div class="actions">
-        <a class="btn primary" href="#buy">구매하기</a>
+        <span class="btn primary soon" aria-disabled="true">Coming soon</span>
         <a class="btn ghost" href="#preview" data-viewer>미리보기 읽기</a>
         <span class="price">전자책 <b>0,000원</b></span>
       </div>
@@ -216,7 +217,7 @@
   <section class="buy" id="buy">
     <h2>오늘 망한 장면, 같이 다시 편집해볼까요</h2>
     <p class="mute">판매처 이름에서 받으실 수 있습니다. 전자책 PDF, 0,000원.</p>
-    <a class="btn primary" href="#">구매하기</a>
+    <span class="btn primary soon" aria-disabled="true">Coming soon</span>
   </section>
 
   <footer>
