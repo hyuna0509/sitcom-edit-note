@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시트콤 편집 노트 · 조금 덜 심각하게, 조금 더 유쾌하게 사는 연습</title>
+<meta name="description" content="인생은 그대로 두고, 장르를 바꿔보기로 했습니다. 이미 겪은 하루를 시트콤처럼 다시 편집해보는 연습.">
+<meta property="og:title" content="시트콤 편집 노트">
+<meta property="og:description" content="오늘의 사고는, 다시 보면 에피소드예요.">
+<meta property="og:image" content="images/cover.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F3; --ink:#20242A; --mute:#625E5A; --dim:#96908A; --acc:#B03668; --on-acc:#FAF7F3;
+    --line:rgba(32,36,42,.12); --shadow:0 18px 48px rgba(51,38,51,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#171512; --ink:#EDE9E0; --mute:#A29C90; --dim:#6E685F; --acc:#E88CAA; --on-acc:#171512;
+      --line:rgba(237,233,224,.12); --shadow:0 24px 60px rgba(0,0,0,.55); }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Gowun Batang",serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .sans{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif}
+  h1,h2{font-weight:700;line-height:1.45;word-break:keep-all}
+  h2{font-size:28px;margin-bottom:32px}
+  p{word-break:keep-all}
+  .mute{color:var(--mute)} .acc{color:var(--acc)}
+  section{padding:104px 0;border-top:1px solid var(--line)}
+  img{display:block;max-width:100%;height:auto}
+
+  .hero{display:grid;grid-template-columns:1fr 360px;gap:72px;align-items:center;padding:136px 0 112px}
+  .hero h1{font-size:40px}
+  .hero hr{border:0;border-top:1px solid var(--line);margin:32px 0 28px}
+  .cover{width:100%;box-shadow:var(--shadow)}
+  .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .btn{font-family:Pretendard,sans-serif;font-weight:600;font-size:15px;line-height:1.4;padding:15px 28px;border-radius:2px;text-decoration:none;display:inline-block}
+  .btn.primary{background:var(--acc);color:var(--on-acc)}
+  .btn.ghost{border:1px solid var(--line);color:var(--acc)}
+  .btn:hover{opacity:.85}
+  .price{font-family:Pretendard,sans-serif;font-size:15px;color:var(--mute)} .price b{color:var(--ink);font-weight:600}
+
+  .stack p+p{margin-top:28px}
+  .pairs{list-style:none}
+  .pairs li{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6}
+  .pairs li span:last-child{color:var(--acc)}
+
+  .excerpt{display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
+  .excerpt p{font-size:18px}
+  .excerpt p+p{margin-top:22px}
+  .excerpt .fly{font-size:22px;font-weight:700;color:var(--acc)}
+  .caption{font-family:Pretendard,sans-serif;font-size:13px;color:var(--dim);margin-top:22px}
+
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;list-style:none}
+  .toc li{display:grid;grid-template-columns:28px 1fr;gap:20px;padding:9px 0;font-size:16px;line-height:1.6}
+  .toc li .n{font-family:Pretendard,sans-serif;font-size:13px;color:var(--dim)}
+  .toc li.part{padding-top:16px}
+  .toc li.part b{display:block;color:var(--acc)}
+  .toc li.part small{font-size:15px;color:var(--mute)}
+
+  .fit{display:grid;grid-template-columns:378px 1fr;gap:72px;align-items:center}
+  .fit img{box-shadow:var(--shadow);border:1px solid var(--line)}
+  .fit h3{font-family:Pretendard,sans-serif;font-size:15px;font-weight:600;margin:20px 0 12px}
+  .fit ul{list-style:none} .fit li{font-size:16px;line-height:1.6;padding:6px 0}
+  .fit .no, .fit .no li{color:var(--mute)}
+
+  .byline{font-family:Pretendard,sans-serif;font-size:14px;font-weight:500;color:var(--dim);margin-top:24px}
+  .buy{text-align:center}
+  .buy h2{font-size:32px;margin-bottom:20px}
+  .buy .btn{margin-top:28px}
+  footer{border-top:1px solid var(--line);padding:72px 0;text-align:center}
+  footer .q{font-size:16px;color:var(--mute)}
+  footer .tag{font-family:Pretendard,sans-serif;font-size:11px;letter-spacing:.12em;color:var(--dim)}
+  footer .meta{font-family:Pretendard,sans-serif;font-size:13px;color:var(--dim);margin-top:24px}
+
+  @media (max-width:820px){
+    body{font-size:16px}
+    .hero,.excerpt,.fit{grid-template-columns:1fr;gap:48px}
+    .hero{padding:72px 0 80px}
+    .hero h1{font-size:30px}
+    .hero .cover-wrap{max-width:300px;margin:0 auto;grid-row:1}
+    .fit img{max-width:320px;margin:0 auto}
+    .toc{grid-template-columns:1fr}
+    .pairs li{grid-template-columns:1fr;gap:4px}
+    section{padding:72px 0}
+    h2{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div>
+      <h1>인생은 그대로 두고,<br>장르를 바꿔보기로 했습니다.<br><span class="acc">오늘의 사고는,<br>다시 보면 에피소드예요.</span></h1>
+      <hr>
+      <p class="mute">웃긴 사람이 되는 법을 알려주는 책이 아닙니다. 사소한 일에 꽤 진지한 사람이, 이미 겪은 하루를 시트콤처럼 다시 편집해본 기록입니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="#buy">구매하기</a>
+        <a class="btn ghost" href="#preview">미리보기 읽기</a>
+        <span class="price">전자책 <b>0,000원</b></span>
+      </div>
+    </div>
+    <div class="cover-wrap"><img class="cover" src="images/cover.jpg" alt="시트콤 편집 노트 표지. 무대 조명 아래 커피를 든 사람과 객석의 관객들" width="1260" height="1785"></div>
+  </header>
+
+  <section class="stack">
+    <h2>이 책이 아닌 것부터</h2>
+    <p class="mute">농담을 잘하는 법도, 힘든 일을 무조건 긍정적으로 생각하는 법도 아닙니다. 그런 말은 이미 지친 사람에게 숙제를 하나 더 얹을 뿐이니까요.</p>
+    <p class="mute">이 책은 이미 끝난 일을 오래 곱씹고, 별것 아닌 장면을 마음속에서 장편 드라마로 만드는 사람이 자기 일상에 아주 조금 다른 장르를 입혀본 이야기입니다. 사건은 그대로 두고, 사건과 나 사이에 조그만 틈을 내는 연습이요.</p>
+  </section>
+
+  <section style="border-top:0;padding-top:24px">
+    <h2>무엇을 다시 편집했는가</h2>
+    <ul class="pairs">
+      <li><span>보도블록에 걸려 크게 넘어진 날</span><span>하늘을 날았던 날이 됐습니다</span></li>
+      <li><span>병원에서 들은 “나는 모르지”</span><span>둘만의 유행어가 됐습니다</span></li>
+      <li><span>침대에서 곱씹던 끝난 대화</span><span>재방송은 여기까지로 정했습니다</span></li>
+      <li><span>사람들 앞에서 민망했던 순간</span><span>남의 하루에서는 3초짜리 엑스트라였습니다</span></li>
+      <li><span>계획이 무너진 하루</span><span>계획대로 된 날보다 웃긴 회차가 됐습니다</span></li>
+      <li><span>도무지 이해되지 않는 사람</span><span>그 사람이 주인공인 회차를 상상합니다</span></li>
+    </ul>
+  </section>
+
+  <section class="excerpt">
+    <div>
+      <h2>이런 문장들이 있습니다</h2>
+      <p>상체는 앞으로 가겠다고 하고 오른발은 여기 남겠다고 했다. 몸의 각 부위가 서로 다른 목표를 주장하기 시작했다. 협상은 결렬됐다.</p>
+      <p class="fly">나는 날았다.</p>
+      <p>비행시간은 짧았고 착륙 과정은 매끄럽지 못했다. 그날 나는 효율적인 퇴근에는 실패했지만, 꽤 괜찮은 시트콤 한 편을 얻었다.</p>
+      <p class="caption">2부 · 07&nbsp;&nbsp;나는 그날 하늘을 날았다</p>
+    </div>
+    <img src="images/scene-sidewalk.jpg" alt="퇴근길 보도블록에 걸려 공중에 뜬 순간을 그린 삽화" width="1312" height="734" loading="lazy">
+  </section>
+
+  <section>
+    <h2>목차</h2>
+    <div class="toc">
+      <ul style="list-style:none">
+        <li class="part"><span class="n">·</span><span><b>프롤로그</b><small>내 인생의 장르를 정한다면</small></span></li>
+        <li class="part"><span class="n">·</span><span><b>1부</b><small>내 인생에 웃음소리를 깔아보기로 했다</small></span></li>
+        <li><span class="n">01</span><span>나는 원래 유머와 거리가 먼 사람이다</span></li>
+        <li><span class="n">02</span><span>내가 좋아했던 시트콤에는 늘 문제가 있었다</span></li>
+        <li><span class="n">03</span><span>내 인생의 장르를 내가 정할 수 있다면</span></li>
+        <li><span class="n">04</span><span>지금 이 장면이 시트콤이라면?</span></li>
+        <li><span class="n">05</span><span>주인공이면서 관객이 되는 연습</span></li>
+        <li class="part"><span class="n">·</span><span><b>2부</b><small>이번 주도 주인공에게는 많은 일이 있었습니다</small></span></li>
+        <li><span class="n">06</span><span>나는 모르지</span></li>
+        <li><span class="n">07</span><span>나는 그날 하늘을 날았다</span></li>
+        <li><span class="n">08</span><span>이미 끝난 대화의 재방송</span></li>
+        <li><span class="n">09</span><span>어떤날은 주인공이 아닌 엑스트라가 되어보자</span></li>
+        <li><span class="n">10</span><span>계획대로 안 되는 날이 더 웃기다</span></li>
+        <li><span class="n">11</span><span>왜 저 사람은 저럴까</span></li>
+      </ul>
+      <ul style="list-style:none">
+        <li class="part"><span class="n">·</span><span><b>3부</b><small>시트콤의 주인공으로 살아가는 법</small></span></li>
+        <li><span class="n">12</span><span>모든 장면을 웃길 필요는 없다</span></li>
+        <li><span class="n">13</span><span>카메라를 조금 뒤로 당겨보기</span></li>
+        <li><span class="n">14</span><span>내 인생에도 러닝 개그가 있다</span></li>
+        <li><span class="n">15</span><span>나라는 캐릭터를 관찰하기</span></li>
+        <li><span class="n">16</span><span>인생에는 편집이 필요하다</span></li>
+        <li><span class="n">17</span><span>오늘의 에피소드 제목 붙이기</span></li>
+        <li><span class="n">18</span><span>모든 사람에게는 조연의 하루가 있다</span></li>
+        <li><span class="n">19</span><span>다음 화가 있다는 것</span></li>
+        <li class="part"><span class="n">·</span><span><b>에필로그</b><small>오늘의 엔딩 크레딧</small></span></li>
+        <li class="part"><span class="n">·</span><span><b>수록</b><small>장면별 편집 키트 · 작성 예시</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fit">
+    <img src="images/kit-01.jpg" alt="장면별 편집 키트 01 · 실수한 날 페이지 미리보기" width="1260" height="1785" loading="lazy">
+    <div>
+      <h2 style="margin-bottom:8px">이런 분께</h2>
+      <h3 class="acc">맞습니다</h3>
+      <ul>
+        <li>—&nbsp; 이미 끝난 대화를 밤마다 다시 돌려보는 분</li>
+        <li>—&nbsp; 사소한 일에도 꽤 진지해지는 분</li>
+        <li>—&nbsp; 망한 하루를 조금 다르게 저장하고 싶은 분</li>
+      </ul>
+      <h3 class="mute" style="margin-top:32px">맞지 않습니다</h3>
+      <ul class="no">
+        <li>—&nbsp; 말솜씨나 유머 기술을 배우고 싶은 분</li>
+        <li>—&nbsp; 힘든 일을 무조건 웃음으로 넘기고 싶은 분</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>저자</h2>
+    <p class="mute">무슨 일이든 이해하고 해결해야 마음이 놓이는 사람입니다. 약속이 있으면 동선을 계산하고, 문제가 생기면 원인부터 찾고, 이미 끝난 회의의 회의록을 머릿속에서 혼자 고치곤 했습니다.</p>
+    <p class="mute">그러다 어릴 때 보던 시트콤이 떠올랐습니다. 주인공에게는 시련인데 관객에게는 에피소드였던 장면들이요. 그래서 내 인생의 장르를 바꿔보기로 했습니다.</p>
+    <p class="byline">저자명&nbsp;&nbsp;·&nbsp;&nbsp;한 줄 이력</p>
+  </section>
+
+  <section class="stack" id="preview">
+    <h2>먼저 읽어보세요</h2>
+    <p>프롤로그와 19개의 에피소드, 장면별 편집 키트. A5 판형 PDF, 0,000원.</p>
+    <p class="mute">프롤로그와 2부 · 07 「나는 그날 하늘을 날았다」 전문을 미리보기로 열어두었습니다. 읽어보시고 정하시면 됩니다.</p>
+    <p style="margin-top:36px"><a class="btn ghost" href="#">미리보기 읽기</a></p>
+  </section>
+
+  <section class="buy" id="buy">
+    <h2>오늘 망한 장면, 같이 다시 편집해볼까요</h2>
+    <p class="mute">판매처 이름에서 받으실 수 있습니다. 전자책 PDF, 0,000원.</p>
+    <a class="btn primary" href="#">구매하기</a>
+  </section>
+
+  <footer>
+    <p class="q">시트콤 속 인물에게는 시련인데, 관객에게는 에피소드였다.</p>
+    <p class="tag">PROLOGUE</p>
+    <p class="meta">시트콤 편집 노트&nbsp;&nbsp;·&nbsp;&nbsp;저자명&nbsp;&nbsp;·&nbsp;&nbsp;2026</p>
+  </footer>
+</main>
+</body>
+</html>
